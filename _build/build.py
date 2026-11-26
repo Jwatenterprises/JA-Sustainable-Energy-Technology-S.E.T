@@ -48,7 +48,7 @@ PICKS = [
      "url": AWIN + "59181&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-2-max-portable-power-station&clickref=setja-picks"},
     {"name": "BLUETTI AC180", "kicker": "Best value", "img": "images/picks/bluetti-ac180.webp",
      "specs": ["1,152 Wh", "1,800 W", "LiFePO4", "50/60Hz switchable"],
-     "runs": "Fans, LED lights and Wi-Fi (about 150 W) for roughly 6 hours. Set it to 50Hz once (2-button switch).", "price": "US$499", "checked": "Nov 2, 2026", "store": "BLUETTI US store",
+     "runs": "Fans, LED lights and Wi-Fi (about 150 W) for roughly 6 hours. Set it to 50Hz once (2-button switch).", "price": "US$549", "checked": "Nov 26, 2026", "store": "BLUETTI US store",
      "url": AWIN + "59271&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fac180&clickref=setja-picks"},
     {"name": "BLUETTI Elite 200 V2", "kicker": "Most power for the price", "img": "images/picks/bluetti-elite-200-v2.webp", "checked": "Oct 28, 2026",
      "specs": ["2,073 Wh", "2,600 W", "LiFePO4", "50/60Hz in & out"],
@@ -61,7 +61,7 @@ PICKS = [
      "url": EBAY("EcoFlow DELTA 2 portable power station")},
     {"name": "BLUETTI 200W Solar Panel", "kicker": "Recharge from the sun", "img": "images/picks/bluetti-200w-solar-panel.webp",
      "specs": ["200 W", "Folding", "DC: no 50Hz issue"],
-     "runs": "Recharges a power station when the grid is down for days.", "price": "US$399", "checked": "Nov 1, 2026", "store": "BLUETTI US store",
+     "runs": "Recharges a power station when the grid is down for days.", "price": "US$329.99", "checked": "Nov 26, 2026", "store": "BLUETTI US store",
      "url": AWIN + "59271&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fbluetti-sp200l-solar-panel-200w&clickref=setja-picks"},
 ]
 # Solar lifestyle picks (2026-10-16): DC/USB gear (or a universal 100-240V 50/60Hz adapter), so the 50Hz rule doesn't apply.
@@ -71,12 +71,12 @@ LIFESTYLE = [
     {"name": "EcoFlow GLACIER Classic 35L", "group": "camp", "kicker": "Solar fridge-freezer", "img": "images/picks/ecoflow-glacier-classic-35l.webp",
      "specs": ["35 L", "12V / solar / AC", "Fridge or freezer"],
      "runs": "Keeps food cold through outages and beach days. Its AC adapter is rated 100–240V 50/60Hz; add the plug-in battery for about 43 hours off-grid.",
-     "price": "From US$699", "store": "EcoFlow US store",
+     "price": "US$599", "checked": "Nov 26, 2026", "store": "EcoFlow US store",
      "url": AWIN + "59181&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fecoflow-glacier-classic-portable-fridge-freezer%3Fvariant%3D42093688913993&clickref=setja-lifestyle"},
     {"name": "EcoFlow TRAIL 300 DC + 45W solar panel", "group": "camp", "kicker": "Fans, lights & phones", "img": "images/picks/ecoflow-trail-300-dc-45w-solar.webp",
      "specs": ["288 Wh", "USB-C / DC only", "45 W panel"],
      "runs": "A pure-DC kit for USB fans, LED lights, Wi-Fi and phones. No AC outlet, so no 50Hz question.",
-     "price": "US$219", "store": "EcoFlow US store",
+     "price": "US$199", "checked": "Nov 26, 2026", "store": "EcoFlow US store",
      "url": AWIN + "59181&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Ftrail-series%3Fvariant%3D54590654808137&clickref=setja-lifestyle"},
     {"name": "ALLPOWERS PB100 + 21W solar charger", "group": "home", "kicker": "Phone charging off the sun", "img": "images/picks/allpowers-pb100-sp001.webp",
      "specs": ["24,000 mAh", "100 W USB-C", "21 W solar"],
@@ -111,7 +111,7 @@ LIFESTYLE = [
     {"name": "Renogy 276Wh Power Bank", "group": "farm", "kicker": "Power out in the field", "img": "images/picks/renogy-276wh-power-bank.webp",
      "specs": ["276 Wh", "USB-C fast charge", "12V car port"], "checked": "Oct 28, 2026",
      "runs": "Charges phones, radios and a laptop for days away from JPS, and its 12V car port runs small 12V gear. At home it can also run most CPAP machines with a CPAP adapter (sold separately).",
-     "price": "US$159.99", "store": "Renogy US store",
+     "price": "US$149.99", "checked": "Nov 26, 2026", "store": "Renogy US store",
      "url": RENOGY + "2025-renogy-upgraded-76-800mah-276wh-power-bank&subId1=setja-lifestyle"},
     {"name": "Ventallion 42-Inch Solar Ceiling Fan with Light", "group": "home", "kicker": "Solar ceiling fan", "img": "images/picks/ventallion-42in-solar-ceiling-fan.webp",
      "specs": ["Solar + USB-C charging", "LiFePO4 battery", "3-colour LED light"], "checked": "Oct 28, 2026",
@@ -147,11 +147,12 @@ LIFESTYLE = [
      "runs": "A wide-brim sun hat with solar panels built in. Plug your phone into its USB-C or USB-A port and it charges while you work the field or walk the farm. Two sizes: M-L (56-58 cm) and L-XL (59-61 cm). It has no fan; for a breeze, see the Solar Fan Hat.",
      "price": "From US$99", "store": "EcoFlow US store",
      "url": AWIN + "59181&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fsolar-power-hat&clickref=setja-lifestyle"},
-    {"name": "Dr.Prepare Rechargeable Camping Shower Pump", "group": "camp", "kicker": "Beach & river days", "img": "images/picks/dr-prepare-camping-shower-pump.webp",
-     "specs": ["8,000 mAh pump", "Up to 180 min on low", "USB rechargeable", "5 flow settings"], "checked": "Nov 1, 2026",
-     "runs": "Drop the pump in a bucket of water and you have a shower: rinse off sand after the beach, wash up at camp, or bathe during a water lock-off. Recharges from a power bank or solar charger.",
-     "price": "US$29.99", "store": "Renogy US store",
-     "url": RENOGY + "dr-prepare-5-gallons-20l-camping-shower-with-water-pump&subId1=setja-lifestyle"},
+    # 2026-11-26: Dr.Prepare camping shower card removed (Renogy product page 404). Old card kept below for reference.
+    #     {"name": "Dr.Prepare Rechargeable Camping Shower Pump", "group": "camp", "kicker": "Beach & river days", "img": "images/picks/dr-prepare-camping-shower-pump.webp",
+    #      "specs": ["8,000 mAh pump", "Up to 180 min on low", "USB rechargeable", "5 flow settings"], "checked": "Nov 1, 2026",
+    #      "runs": "Drop the pump in a bucket of water and you have a shower: rinse off sand after the beach, wash up at camp, or bathe during a water lock-off. Recharges from a power bank or solar charger.",
+    #      "price": "US$29.99", "store": "Renogy US store",
+    #      "url": RENOGY + "dr-prepare-5-gallons-20l-camping-shower-with-water-pump&subId1=setja-lifestyle"},
 ]
 # E-bikes & trikes: the Mooncool shop grid was removed 2026-10-27 at Mooncool's request (ticket 175302:
 # no dedicated product showcase, official images, exact prices or "verified" badges). E-bikes are covered
@@ -214,12 +215,12 @@ HOME_BATTERIES = [
     {"name": "Vatrer 48V 100Ah Server Rack Battery (Bluetooth)", "kicker": "Rack battery, easy to stack", "img": "images/picks/vatrer-48v-100ah-server-rack.webp",
      "specs": ["51.2V 100Ah · 5.12 kWh", "LiFePO4, 5,000+ cycles", "Bluetooth app", "Expands to 51.2 kWh"],
      "runs": "Rack format for an installer who stacks batteries in a cabinet. Start with one and add more as your load grows. About 51 kg.",
-     "price": "US$929.99", "store": "Vatrer US store",
+     "price": "US$879.99", "checked": "Nov 26, 2026", "store": "Vatrer US store",
      "url": VATRER + "vatrer-51-2v-100ah-lifepo4-lithium-solar-battery-built-in-100a-bms-max-5120w-load-power"},
     {"name": "Vatrer 12V 100Ah Group 24 LiFePO4 Battery (Bluetooth)", "kicker": "Small inverter or DIY solar", "img": "images/picks/vatrer-12v-100ah-group-24.webp",
      "specs": ["12.8V 100Ah · 1.28 kWh", "LiFePO4", "150A smart BMS", "Up to 4S4P (20.48 kWh)"],
      "runs": "For a small 12V inverter, a DIY solar kit, or swapping out a lead-acid battery. Bluetooth shows the charge level on your phone.",
-     "price": "US$259.99", "store": "Vatrer US store",
+     "price": "US$246.99", "checked": "Nov 26, 2026", "store": "Vatrer US store",
      "url": VATRER + "vatrer-12v-100ah-group-24-lithium-battery"},
 ]
 # Hybrid inverters (2026-10-28): JPS supplies 110V/220V at 50Hz, so a US 120/240V inverter qualifies only if its
@@ -233,7 +234,7 @@ INVERTERS = [
     {"name": "Renogy 3500W 48V Solar Inverter Charger", "kicker": "Black Friday: 51% off", "img": "images/picks/renogy-3500w-48v-inverter-charger.webp",
      "specs": ["50/60Hz adjustable (maker spec)", "Output 100–120V adjustable", "3,500W (7kW surge)", "48V battery, 80A MPPT built in"],
      "runs": "An all-in-one 48V inverter with a solar charge controller and a 40A charger. Your electrician sets it to 50Hz and 110V. Black Friday price to Nov 30.",
-     "price": "US$599.99", "checked": "Nov 2, 2026", "store": "Renogy US store", "url": RENOGY + "48v-3500w-pure-sine-wave-solar-inverter-charger"},
+     "price": "US$599.99", "checked": "Nov 26, 2026", "store": "Renogy US store", "url": RENOGY + "48v-3500w-pure-sine-wave-solar-inverter-charger"},
     {"name": "EG4 6000XP Off-Grid Inverter", "kicker": "48V off-grid inverter",
      "specs": ["Output 50/60Hz (maker data sheet)", "120/240V split phase", "6,000W output", "48V battery"],
      "runs": "An all-in-one inverter with a built-in solar charge controller for a home that runs off-grid on its own solar and batteries. Your electrician sets it to 50Hz.",
@@ -249,10 +250,10 @@ INVERTERS = [
 ]
 
 # Renogy Black Friday 2026 (Impact, approved). Prices on renogy.com Nov 2, 2026; pre-sale to Nov 15, BF/CM Nov 16-30.
-RENOGY_BF_CHECKED = "Nov 2, 2026"
+RENOGY_BF_CHECKED = "Nov 26, 2026"
 RENOGY_BF = [
     INVERTERS[0],
-    {"name": "Renogy Rover 60A MPPT Charge Controller", "kicker": "31% off + free Bluetooth module", "img": "images/picks/renogy-rover-60a-mppt.webp",
+    {"name": "Renogy Rover 60A MPPT Charge Controller", "kicker": "Sold out on Nov 26 (31% off when in stock)", "img": "images/picks/renogy-rover-60a-mppt.webp",
      "specs": ["DC: no 50Hz issue", "12V / 24V", "60A MPPT", "Up to 150V of panels"],
      "runs": "A full-size solar charge controller for a 12V or 24V battery bank. Set the battery type to LiFePO4 for lithium.",
      "price": "US$276", "store": "Renogy US store", "url": RENOGY + "rover-60-amp-mppt-solar-charge-controller"},

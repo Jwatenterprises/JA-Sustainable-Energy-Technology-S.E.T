@@ -539,12 +539,15 @@ def product_page(p):
     return meta, body
 
 
+LASTMOD = {}
+
+
 def main():
     built = []
     for src in sorted(PAGES.glob("*.html")):
         raw = src.read_text(encoding="utf-8")
         head = re.match(r"<!--(.*?)-->\s*", raw, re.S)
-        keys = "title|description|path|nav"
+        keys = "title|description|path|nav|lastmod"
         meta = dict(re.findall(rf"({keys}):\s*(.*?)\s*(?=\|\s*(?:{keys}):|$)", head.group(1).strip(), re.S))
         if meta["path"] == "index.html":
             meta["head"] = '<script type="application/ld+json">' + json.dumps({
@@ -581,16 +584,27 @@ def main():
                 "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                     {"@type": "Question", "name": html.unescape(q),
                      "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", a))}} for q, a in faq]}) + "</script>"
+        body = raw[head.end():]
+        # 2026-11-26: page-level JSON-LD scripts and a leading <style> block go in <head> (matches live pages)
+        for ld in re.findall(r'\n?(<script type="application/ld\+json">.*?</script>)', body, re.S):
+            meta["head"] = meta.get("head", "") + "\n" + ld
+        body = re.sub(r'\n?<script type="application/ld\+json">.*?</script>', "", body, flags=re.S)
+        st = re.match(r"(<style>.*?</style>)\n?", body, re.S)
+        if st:
+            meta["head"] = meta.get("head", "") + "\n" + st.group(1)
+            body = body[st.end():]
         out = ROOT / meta["path"]
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(layout(meta, raw[head.end():]), encoding="utf-8")
+        out.write_text(layout(meta, body), encoding="utf-8")
         built.append(meta["path"])
+        if meta.get("lastmod"):
+            LASTMOD[meta["path"]] = meta["lastmod"]
     for p in PRODUCTS:
         if p.get("photos") and p["status"] != "hidden":
             meta, body = product_page(p)
             (ROOT / meta["path"]).write_text(layout(meta, body), encoding="utf-8")
             built.append(meta["path"])
-    urls = "".join(f"  <url><loc>{SITE}/{p.replace('index.html', '')}</loc></url>\n" for p in built if p != "404.html")
+    urls = "".join(f"  <url><loc>{SITE}/{p.replace('index.html', '')}</loc>" + (f"<lastmod>{LASTMOD[p]}</lastmod>" if p in LASTMOD else "") + "</url>\n" for p in built if p != "404.html")
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
         encoding="utf-8")

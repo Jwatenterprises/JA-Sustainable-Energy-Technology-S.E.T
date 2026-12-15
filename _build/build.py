@@ -42,9 +42,10 @@ AWIN = "https://www.awin1.com/cread.php?awinaffid=2881111&awinmid="
 RENOGY = "https://renogy.sjv.io/c/6782322/1182656/14864?u=https%3A%2F%2Fwww.renogy.com%2Fproducts%2F"   # Impact, approved
 VENTALLION = "https://ventallioncom.pxf.io/c/7998062/3869060/51724?partnerpropertyid=9036719&u=https%3A%2F%2Fventallion.com%2Fproducts%2F"   # Impact acct 7998062, approved 10/19
 PICKS = [
-    {"name": "EcoFlow DELTA 2 Max", "kicker": "Best for a whole-home outage", "img": "images/picks/ecoflow-delta-2-max.webp",
+    {"name": "EcoFlow DELTA 2 Max", "kicker": "Sold out on EcoFlow (Dec 14)",  # 2026-12-14: was "Best for a whole-home outage"; all variants sold out on us.ecoflow.com (Firefox .js check). Restore when back.
+     "img": "images/picks/ecoflow-delta-2-max.webp",
      "specs": ["2,048 Wh", "2,400 W", "LiFePO4", "50/60Hz in & out"],
-     "runs": "Fridge, 2 fans, TV and Wi-Fi (about 300 W) for roughly 6 hours. Add up to 2 Extra Batteries for 6,144 Wh.", "price": "US$1,049", "checked": "Dec 10, 2026", "store": "EcoFlow US store",
+     "runs": "Fridge, 2 fans, TV and Wi-Fi (about 300 W) for roughly 6 hours. Add up to 2 Extra Batteries for 6,144 Wh.", "price": "US$1,049", "checked": "Dec 14, 2026", "store": "EcoFlow US store",
      "url": AWIN + "59181&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-2-max-portable-power-station&clickref=setja-picks"},
     {"name": "BLUETTI AC180", "kicker": "Best value", "img": "images/picks/bluetti-ac180.webp",
      "specs": ["1,152 Wh", "1,800 W", "LiFePO4", "50/60Hz switchable"],
@@ -61,8 +62,8 @@ PICKS = [
      "url": EBAY("EcoFlow DELTA 2 portable power station")},
     {"name": "BLUETTI 200W Solar Panel", "kicker": "Recharge from the sun", "img": "images/picks/bluetti-200w-solar-panel.webp",
      "specs": ["200 W", "Folding", "DC: no 50Hz issue"],
-     "runs": "Recharges a power station when the grid is down for days.", "price": "US$399", "checked": "Dec 6, 2026", "store": "BLUETTI US store",
-     "url": AWIN + "59271&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fbluetti-sp200l-solar-panel-200w&clickref=setja-picks"},
+     "runs": "Recharges a power station when the grid is down for days.", "price": "US$399", "checked": "Dec 14, 2026", "store": "BLUETTI US store",
+     "url": AWIN + "59271&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2F200w-portable-solar-panel&clickref=setja-picks"},
 ]
 # Solar lifestyle picks (2026-10-16): DC/USB gear (or a universal 100-240V 50/60Hz adapter), so the 50Hz rule doesn't apply.
 # Brand-store items only, official images from the brand's own store; Amazon items wait for an approved image source.

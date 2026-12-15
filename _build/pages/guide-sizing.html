@@ -114,8 +114,8 @@
      u:"https://www.awin1.com/cread.php?awinaffid=2881111&awinmid=59271&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fac180&clickref=setja-calc", note:"Set it to 50Hz once (2-button switch)."},
     {n:"BLUETTI Elite 200 V2", wh:2073, w:2600, price:949, p:"US$949 (BLUETTI US store, Dec 6, 2026)", img:"../images/picks/bluetti-elite-200-v2.webp",
      u:"https://www.awin1.com/cread.php?awinaffid=2881111&awinmid=59271&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-200-v2-portable-power-station&clickref=setja-calc", note:"Most watts for the price. Not expandable. Set 50Hz once in settings (P01)."},
-    {n:"EcoFlow DELTA 2 Max", wh:2048, w:2400, price:1049, p:"US$1,049 (EcoFlow US store, Dec 10, 2026)", img:"../images/picks/ecoflow-delta-2-max.webp",
-     u:"https://www.awin1.com/cread.php?awinaffid=2881111&awinmid=59181&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-2-max-portable-power-station&clickref=setja-calc", note:"Handles 50Hz automatically. Expands to 6,144 Wh with up to 2 Extra Batteries (sold separately)."}
+    {n:"EcoFlow DELTA 3 Max", wh:2048, w:2400, price:899, p:"US$899 (EcoFlow US store, Dec 14, 2026)", img:"../images/picks/ecoflow-delta-3-max.webp",
+     u:"https://www.awin1.com/cread.php?awinaffid=2881111&awinmid=59181&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fecoflow-delta-3-max-portable-power-station-2048wh&clickref=setja-calc", note:"Set it to 50Hz once: with AC on, hold the AC button for 10 seconds."}
   ];
   var match = document.createElement("div");
   match.className = "calc-match";
@@ -134,8 +134,8 @@
     var html = '<h3>50Hz models that fit your list</h3>';
     if (fit.length) {
       html += fit.slice(0, 2).map(function (p, i) { return card(p, i === 0 ? "Lowest-priced 50Hz pick that covers your list." : "Another fit, with more headroom."); }).join("");
-    } else if (bat <= 6144 && w <= 2400) {
-      html += card(PICKS[2], "Your list needs more than 2 kWh: start with the DELTA 2 Max and add Extra Batteries (up to 6,144 Wh).");
+    } else if (bat <= 4146 && w <= 2600) {
+      html += card(PICKS[1], "Your list needs more than one 2 kWh station holds. Split it: run the fridge on this one and the rest on a second station, or recharge it from solar in the day.");
     } else {
       html += '<p class="cm-big">That&rsquo;s more than a power station is built for. Look at a <a href="../shop/">48V home battery</a> with a solar inverter, installed by a licensed electrician, or <a href="https://wa.me/18574459407?text=Hi%20S.E.T.%20Jamaica%2C%20my%20outage%20list%20needs%20about%20' + bat + '%20Wh.%20Can%20you%20help%3F">send us your list on WhatsApp</a>.</p>';
     }

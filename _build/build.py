@@ -414,6 +414,43 @@ FORM_JS = """
 """
 
 
+
+SIGNUP_SKIP = {"404.html", "privacy-policy.html", "terms.html"}
+
+
+def signup_block(up, path):
+    return f"""<section class="section"><div class="wrap" style="max-width:760px">
+<div class="card" style="padding:1.6rem;text-align:center">
+  <h2 style="margin-top:0">Free JPS outage &amp; hurricane prep checklist</h2>
+  <p>Get our printable checklist, plus an email when a 50Hz-ready pick drops in price. No spam. Unsubscribe anytime.</p>
+  <form class="form" id="signup-form" data-endpoint="{FORM_ENDPOINT}" novalidate style="max-width:460px;margin:0 auto;text-align:left">
+    <label for="s-name">First name<input id="s-name" name="name" autocomplete="given-name"></label>
+    <label for="s-email">Email<input id="s-email" name="email" type="email" autocomplete="email" required></label>
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn btn-primary" type="submit">Send me the checklist</button>
+    <p class="fine" style="margin:0">See our <a href="{up}privacy-policy.html">privacy policy</a>.</p>
+    <div class="form-msg" id="signup-msg" role="status" hidden></div>
+  </form>
+</div></div></section>
+<script>
+(function () {{
+  var f = document.getElementById('signup-form'); if (!f) return; var msg = document.getElementById('signup-msg');
+  f.addEventListener('submit', function (e) {{
+    e.preventDefault(); if (f._honey.value) return;
+    if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(f.email.value.trim())) {{ msg.hidden = false; msg.className = 'form-msg err'; msg.textContent = 'Please enter a valid email.'; return; }}
+    f.querySelector('button').disabled = true;
+    fetch(f.dataset.endpoint, {{ method: 'POST', headers: {{ 'Content-Type': 'application/json', 'Accept': 'application/json' }},
+      body: JSON.stringify({{ name: f.name.value, email: f.email.value, source: 'setjamaica.com/{path}', _subject: 'New S.E.T. JA email signup', _template: 'table', _captcha: 'false', _honey: '' }}) }})
+      .then(function (r) {{ return r.json(); }})
+      .then(function (j) {{ if (String(j.success) !== 'true') throw 0; msg.hidden = false; msg.className = 'form-msg ok';
+        msg.innerHTML = 'You\u2019re in! Here\u2019s the checklist now: <a href="{up}guides/hurricane-prep.html">open it</a>.'; f.reset();
+        if (window.gtag) gtag('event', 'sign_up', {{ method: 'setja_checklist' }}); }})
+      .catch(function () {{ msg.hidden = false; msg.className = 'form-msg err'; msg.textContent = 'That didn\u2019t go through. Please try again.'; }})
+      .finally(function () {{ f.querySelector('button').disabled = false; }});
+  }});
+}})();
+</script>"""
+
 def layout(meta, body):
     depth = meta["path"].count("/")
     up = "../" * depth
@@ -438,6 +475,8 @@ def layout(meta, body):
         body = body.replace("{{solar_calc_js}}", "<script>\n" + calc_js + "</script>")
     body = body.replace("{{up}}", up).replace("{{email}}", EMAIL).replace("{{address}}", ADDRESS)
     body = re.sub(r"\{\{wa:(.*?)\}\}", lambda m: wa(m.group(1)), body)
+    if meta["path"] not in SIGNUP_SKIP:  # 2026-12-17 Wayne OK: email signup box on every page
+        body = body + signup_block(up, meta["path"])
     extra_head = meta.get("head", "")
     js = FORM_JS.replace("WA_LINK", wa("Hi S.E.T. Jamaica, please reserve for me: ")) if "reserve-form" in body else ""
     return f"""<!doctype html>

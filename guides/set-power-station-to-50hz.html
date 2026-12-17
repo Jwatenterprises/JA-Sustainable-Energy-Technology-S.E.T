@@ -106,7 +106,37 @@
     <p class="small muted">Sources: <a href="https://pdf.lowes.com/productdocuments/459bd19a-7be5-43b3-a27d-8811c15761b2/63957094.pdf" target="_blank" rel="noopener">BLUETTI AC180 manual</a>, <a href="https://s4.bluettipower.com/bluetti/purchasePageBiz/2024/11/Elite%C2%A0200%C2%A0V2%C2%A0User%20Manual%20US%20EN-1731395730059-2589.pdf" target="_blank" rel="noopener">BLUETTI Elite 200 V2 US manual</a>, <a href="https://www.ecoflow.com/us/delta-2-max-portable-power-station" target="_blank" rel="noopener">EcoFlow DELTA 2 Max support questions</a>, <a href="https://www.ecoflow.com/us/delta-3-max-plus-portable-power-station/support" target="_blank" rel="noopener">EcoFlow DELTA 3 Max support questions</a>. Checked 4 December 2026 (DELTA 3 Max: 14 December 2026). Buttons can change with new versions, so follow your own manual if it differs.</p>
   </div>
 </article>
-
+<section class="section"><div class="wrap" style="max-width:760px">
+<div class="card" style="padding:1.6rem;text-align:center">
+  <h2 style="margin-top:0">Free JPS outage &amp; hurricane prep checklist</h2>
+  <p>Get our printable checklist, plus an email when a 50Hz-ready pick drops in price. No spam. Unsubscribe anytime.</p>
+  <form class="form" id="signup-form" data-endpoint="https://formsubmit.co/ajax/1aa6a339d1afc580d4f6abe8fc176a5c" novalidate style="max-width:460px;margin:0 auto;text-align:left">
+    <label for="s-name">First name<input id="s-name" name="name" autocomplete="given-name"></label>
+    <label for="s-email">Email<input id="s-email" name="email" type="email" autocomplete="email" required></label>
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn btn-primary" type="submit">Send me the checklist</button>
+    <p class="fine" style="margin:0">See our <a href="../privacy-policy.html">privacy policy</a>.</p>
+    <div class="form-msg" id="signup-msg" role="status" hidden></div>
+  </form>
+</div></div></section>
+<script>
+(function () {
+  var f = document.getElementById('signup-form'); if (!f) return; var msg = document.getElementById('signup-msg');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); if (f._honey.value) return;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { msg.hidden = false; msg.className = 'form-msg err'; msg.textContent = 'Please enter a valid email.'; return; }
+    f.querySelector('button').disabled = true;
+    fetch(f.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name: f.name.value, email: f.email.value, source: 'setjamaica.com/guides/set-power-station-to-50hz.html', _subject: 'New S.E.T. JA email signup', _template: 'table', _captcha: 'false', _honey: '' }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (String(j.success) !== 'true') throw 0; msg.hidden = false; msg.className = 'form-msg ok';
+        msg.innerHTML = 'You’re in! Here’s the checklist now: <a href="../guides/hurricane-prep.html">open it</a>.'; f.reset();
+        if (window.gtag) gtag('event', 'sign_up', { method: 'setja_checklist' }); })
+      .catch(function () { msg.hidden = false; msg.className = 'form-msg err'; msg.textContent = 'That didn’t go through. Please try again.'; })
+      .finally(function () { f.querySelector('button').disabled = false; });
+  });
+})();
+</script>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">

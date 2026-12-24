@@ -611,7 +611,8 @@ def main():
             meta["head"] = meta.get("head", "") + '<script type="application/ld+json">' + json.dumps({
                 "@context": "https://schema.org", "@type": "BlogPosting", "headline": html.unescape(meta["title"].split(" | ")[0]),
                 "description": html.unescape(meta["description"]), "url": f"{SITE}/{meta['path']}",
-                "datePublished": date.group(1) if date else None, "image": f"{SITE}/logo.png",
+                "datePublished": date.group(1) if date else None,
+                "dateModified": meta.get("lastmod") or (date.group(1) if date else None), "image": f"{SITE}/logo.png",
                 "author": {"@type": "Organization", "name": "S.E.T. Jamaica"},
                 "publisher": {"@type": "Organization", "name": "S.E.T. Sustainable Energy Technology in Jamaica", "logo": f"{SITE}/logo.png"},
                 "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer"]}}) + "</script>"
@@ -625,7 +626,16 @@ def main():
                 "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer"]}}
             if date:
                 article["datePublished"] = date.group(1)
+            if meta.get("lastmod") or date:
+                article["dateModified"] = meta.get("lastmod") or date.group(1)
             meta["head"] = meta.get("head", "") + '<script type="application/ld+json">' + json.dumps(article) + "</script>"
+        sec = meta["path"].split("/")[0]
+        if sec in ("blog", "guides") and not meta["path"].endswith("index.html"):  # 2026-12-23: breadcrumbs for AEO
+            meta["head"] = meta.get("head", "") + '<script type="application/ld+json">' + json.dumps({
+                "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Blog" if sec == "blog" else "Guides", "item": f"{SITE}/{sec}/"},
+                    {"@type": "ListItem", "position": 3, "name": html.unescape(meta["title"].split(" | ")[0]), "item": f"{SITE}/{meta['path']}"}]}) + "</script>"
         faq =re.findall(r"<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>", raw, re.S)
         if faq:  # FAQ schema on any page that has Q&A details blocks
             meta["head"] = meta.get("head", "") + '\n<script type="application/ld+json">' + json.dumps({
